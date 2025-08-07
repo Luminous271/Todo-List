@@ -23,7 +23,7 @@ print("Starting Todo Application . . .\n")
 
 while True:
 
-    #input
+    #Input
     print("Options:")
     print("\n<q> quit")
     print("<t> create a todo list   \n<s> show a todo list")
@@ -31,7 +31,7 @@ while True:
     print("<d> drop todo   \n<DROP ALL> clear calender\n")
     input_char = input("Waiting for input: ")
 
-    #quit
+    #Quit
     if(input_char == 'q'):
         print("\nQuitting\n")
         break
@@ -90,6 +90,7 @@ while True:
                 cursor.execute(f"DROP TABLE IF EXISTS `{name}`;")
             cursor.execute("SET FOREIGN_KEY_CHECKS = 1;")
 
+    #Insert into todo
     if(input_char == "i"):
         list_name = input("What list should we insert into? ")
         # Title
@@ -100,7 +101,10 @@ while True:
         entry_duration = input("How long will it last for? ")
         # Priority
         entry_priority = input("What priority is this task? (1-10) ")
-        statement = f"INSERT INTO {list_name} values (0, \"{entry_title}\", '{entry_date}', '{entry_duration}', {entry_priority})"
+        statement = (
+            f"INSERT INTO {list_name} "
+            f"VALUES (0, \"{entry_title}\", '{entry_date}', '{entry_duration}', {entry_priority})"
+        )
         cursor.execute(statement)
 
         print("Inserting entry.\n")
